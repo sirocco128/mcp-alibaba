@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ฝึกสมาธิแบบ Gateway</title>
+<meta name="claude:search" content="แอปฝึกสมาธิภาษาไทยตามแนว Gateway Process พร้อมโปรแกรมหายใจ Box Breathing, Resonant Tuning, 4-7-8 และ Focus 10 ผู้ใช้เลือกโปรแกรม กดเริ่ม แล้วหายใจตามวงกลมที่ขยายและหดบนพื้นสีเขียวทะเลยามค่ำ มีเสียง Binaural Beats, เสียงระฆังบอกจังหวะ, สถิติการฝึก และเกมฝึกความจำ KIM คล้ายแอปจับเวลาสมาธิหรือ breathing timer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2427;--deep:#081a1c;--band:#12353a;--ink:#eaf4f1;--mute:#a9c7c1;--sea:#8fd3c7;--acc:#ff8a6b;--line:#24525a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0}
+header p{color:var(--mute);max-width:62ch;margin-top:10px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--band);padding:8px 18px;cursor:pointer}
+button:hover{border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.main{background:var(--acc);border-color:var(--acc);color:#2a0d05;font-weight:600;min-width:130px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#062023;font-weight:600}
+select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--deep);padding:6px 10px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#orb{transform-origin:50% 50%;transition:none}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:22%}
+#phase{font-family:Anuphan,sans-serif;font-size:clamp(22px,4vw,34px);font-weight:700;color:#062023}
+#count{font-size:clamp(40px,8vw,72px);font-family:Anuphan,sans-serif;font-weight:700;line-height:1;color:#062023}
+#stepName{font-size:15px;color:#0d3a3f;margin-top:6px}
+.panel{display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.progs button{border-radius:16px;text-align:start;padding:12px 14px;line-height:1.3}
+.progs small{display:block;color:inherit;opacity:.8;font-size:13px;margin-top:3px}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:6px}
+#guide{background:var(--band);border-radius:18px;padding:16px 18px;min-height:96px;border:1px solid var(--line)}
+#guide b{color:var(--acc)}
+#clock{font-size:15px;color:var(--mute)}
+.steps{display:flex;gap:4px;margin-top:6px}
+.steps div{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.steps div i{position:absolute;inset:0;width:0;background:var(--sea)}
+.steplbl{display:flex;gap:4px;font-size:13px;color:var(--mute)}
+.steplbl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dark{background:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.stat b{display:block;font-family:Anuphan,sans-serif;font-size:clamp(34px,5vw,50px);line-height:1;color:var(--sea)}
+.stat span{color:var(--mute);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:120px;margin-top:22px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:13px;color:var(--mute)}
+.week i{display:block;width:100%;max-width:40px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.kim{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
+.kim div,.kim button{border-radius:14px;background:var(--band);border:1px solid var(--line);padding:12px 8px;text-align:center;min-height:56px;display:grid;place-items:center}
+.kim button[aria-pressed=true]{background:var(--sea);color:#062023}
+.kim .ok{background:#1f6b4f;border-color:#5fd1a0}
+.kim .miss{border:2px dashed var(--acc)}
+.kim .bad{background:#6b2a1f;border-color:var(--acc)}
+#kimMsg{margin-top:12px;min-height:26px}
+ul.tips{padding-inline-start:20px;margin:0}
+ul.tips li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){#orb{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>ฝึกสมาธิแบบ Gateway</h1>
+<p>เลือกโปรแกรม กดเริ่ม แล้วหายใจตามวงกลม ใส่หูฟังถ้าเปิดเสียง Binaural Beats</p>
+</div></header>
+
+<section class="band"><div class="wrap hero">
+<div>
+<div class="stage" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<defs>
+<radialGradient id="g1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d6f3ec"/><stop offset="1" stop-color="#6fc3b5"/></radialGradient>
+<radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#8fd3c7" stop-opacity=".18"/><stop offset="1" stop-color="#8fd3c7" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="198" fill="url(#g2)"/>
+<circle cx="200" cy="200" r="186" fill="none" stroke="#24525a" stroke-width="6"/>
+<circle id="ring" cx="200" cy="200" r="186" fill="none" stroke="#ff8a6b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1168.7" stroke-dashoffset="1168.7" transform="rotate(-90 200 200)"/>
+<circle cx="200" cy="200" r="150" fill="none" stroke="#24525a" stroke-dasharray="2 8"/>
+<g id="orb"><circle cx="200" cy="200" r="150" fill="url(#g1)"/><ellipse cx="160" cy="140" rx="46" ry="26" fill="#fff" opacity=".35"/></g>
+</svg>
+<div class="center"><div id="phase">พร้อม</div><div id="count">–</div><div id="stepName">กดเริ่มเพื่อฝึก</div></div>
+</div>
+</div>
+
+<div class="panel">
+<div>
+<div class="lbl">โปรแกรม</div>
+<div class="progs" id="progs"></div>
+</div>
+<div class="row">
+<div style="flex:1 1 160px"><div class="lbl">ความยาว</div>
+<select id="len"><option value=".5">สั้น (ครึ่งเวลา)</option><option value="1" selected>ปกติ</option><option value="1.5">ยาว (1.5 เท่า)</option><option value="2">ยาวมาก (2 เท่า)</option></select></div>
+<div style="flex:1 1 160px"><div class="lbl">Binaural Beats (ใช้หูฟัง)</div>
+<select id="beat"><option value="0">ปิดเสียง</option><option value="10">Alpha 10 Hz ผ่อนคลาย ตื่นตัว</option><option value="6" selected>Theta 6 Hz สมาธิลึก</option><option value="3">Delta 3 Hz ก่อนนอน</option></select></div>
+</div>
+<div class="row">
+<div style="flex:1 1 160px"><div class="lbl">ระดับเสียง</div><input type="range" id="vol" min="0" max="100" value="35" aria-label="ระดับเสียง"></div>
+<label class="row" style="flex:1 1 160px;gap:8px;min-height:44px"><input type="checkbox" id="bell" checked style="width:22px;height:22px;accent-color:var(--acc)"> เสียงระฆังเมื่อเปลี่ยนขั้น</label>
+</div>
+<div class="row">
+<button class="main" id="go">เริ่ม</button>
+<button id="reset">เริ่มใหม่</button>
+<button id="skip">ข้ามขั้น</button>
+<span id="clock">00:00 / 00:00</span>
+</div>
+<div>
+<div class="steps" id="bars"></div>
+<div class="steplbl" id="barlbl"></div>
+</div>
+<div id="guide"></div>
+</div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<h2>สถิติของคุณ</h2>
+<div class="stats">
+<div class="stat"><b id="sDays">0</b><span>วันติดต่อกัน</span></div>
+<div class="stat"><b id="sCount">0</b><span>รอบที่ฝึกจบ</span></div>
+<div class="stat"><b id="sMin">0</b><span>นาทีรวม</span></div>
+<div class="stat"><b id="sKim">0</b><span>คะแนน KIM สูงสุด (%)</span></div>
+</div>
+<div class="week" id="week"></div>
+<p class="note" style="margin-top:10px">นาทีที่ฝึกใน 7 วันล่าสุด เก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>เกม KIM ฝึกความจำและการสังเกต</h2>
+<p>จำสิ่งของบนโต๊ะให้ได้ภายในเวลาที่กำหนด แล้วเลือกเฉพาะชิ้นที่เห็น</p>
+<div class="row">
+<select id="kimN" aria-label="จำนวนสิ่งของ"><option value="8">8 ชิ้น (ง่าย)</option><option value="12" selected>12 ชิ้น</option><option value="16">16 ชิ้น (ยาก)</option></select>
+<select id="kimT" aria-label="เวลาดู"><option value="45">ดู 45 วินาที</option><option value="30" selected>ดู 30 วินาที</option><option value="15">ดู 15 วินาที</option></select>
+<button class="main" id="kimGo">เริ่มเกม</button>
+<button id="kimDone" hidden>ส่งคำตอบ</button>
+</div>
+<div id="kimMsg" aria-live="polite"></div>
+<div class="kim" id="kim"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap two">
+<div>
+<h2>แต่ละขั้นทำอะไร</h2>
+<ul class="tips">
+<li><b>Energy Conversion Box</b> นึกภาพกล่อง ใส่เรื่องกังวลลงไปแล้วปิดฝา เป็นการพักความคิดชั่วคราว</li>
+<li><b>Resonant Tuning</b> หายใจเข้าลึก หายใจออกยาวพร้อมฮัม "โอม" ให้รู้สึกสั่นที่อกและศีรษะ</li>
+<li><b>Affirmation</b> ตั้งเจตนาสั้นๆ ในใจ</li>
+<li><b>Focus 10</b> ผ่อนคลายทีละส่วนจนร่างกายเหมือนหลับ แต่ใจยังรู้ตัว</li>
+<li><b>Box Breathing</b> เข้า 4 กลั้น 4 ออก 4 กลั้น 4 ใช้ตั้งสติในสถานการณ์กดดัน</li>
+<li><b>4-7-8</b> เข้า 4 กลั้น 7 ออก 8 ช่วยให้ง่วงก่อนนอน</li>
+</ul>
+</div>
+<div>
+<h2>ข้อควรรู้</h2>
+<p>Gateway Process มาจากรายงานกองทัพสหรัฐฯ ปี 1983 ที่ CIA เปิดเผยในปี 2003 ไม่ใช่หลักสูตรฝึกของ CIA และคำกล่าวอ้างเรื่องออกจากร่างหรือพลังจิตไม่มีหลักฐานรองรับ ส่วนการหายใจช้าและการผ่อนคลายมีงานวิจัยว่าช่วยลดความเครียดได้</p>
+<p>ผลของ Binaural Beats ในงานวิจัยยังไม่สม่ำเสมอ ฟังที่ระดับเสียงเบา อย่าใช้ขณะขับรถ ถ้ามีโรคลมชักหรือรู้สึกเวียนหัวให้หยุด</p>
+<p class="note">ฝึกเวลาเดิมทุกวัน วันละ 10–20 นาที ได้ผลกว่าฝึกนานๆ ครั้ง</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">สถิติและการตั้งค่าเก็บในเบราว์เซอร์ของคุณเท่านั้น</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const BOX={p:[4,4,4,4],l:['หายใจเข้า','กลั้น','หายใจออก','กลั้น']};
+const RES={p:[4,6],l:['หายใจเข้า','ฮัม "โอม" ออก']};
+const SLOW={p:[5,5],l:['หายใจเข้า','หายใจออก']};
+const F478={p:[4,7,8],l:['หายใจเข้า','กลั้น','หายใจออก']};
+const STEPS={
+ box:{n:'Energy Conversion Box',s:90,b:SLOW,g:['หลับตา นึกภาพ<b>กล่องที่มีฝาปิดแน่น</b> ตั้งอยู่ตรงหน้า','หยิบเรื่องที่กังวลขึ้นมา<b>ทีละเรื่อง</b> แล้ววางลงในกล่อง','ปิดฝากล่อง บอกตัวเองว่า <b>"เดี๋ยวค่อยกลับมาจัดการ"</b>']},
+ res:{n:'Resonant Tuning',s:240,b:RES,g:['หายใจเข้าลึกทางจมูก ให้ท้องพองก่อนอก','หายใจออกช้าๆ พร้อม<b>ฮัม "โอมมม…"</b> ให้รู้สึกสั่นที่หน้าอก','ให้เสียงฮัมสั่นขึ้นไปถึง<b>ศีรษะ</b> ปล่อยให้ร่างกายเบาลง']},
+ aff:{n:'Affirmation',s:45,b:SLOW,g:['พูดในใจช้าๆ: <b>"ฉันสงบ ฉันมีสมาธิ ฉันพร้อมจะโฟกัส"</b>','ตั้งเจตนาว่าวันนี้อยากได้อะไรจากการฝึก']},
+ f10:{n:'Focus 10',s:600,b:null,g:['ผ่อนคลาย<b>ปลายเท้าและฝ่าเท้า</b>','ผ่อนคลาย<b>น่องและหัวเข่า</b>','ผ่อนคลาย<b>ต้นขาและสะโพก</b>','ผ่อนคลาย<b>ท้องและหลังส่วนล่าง</b>','ผ่อนคลาย<b>อกและหลังส่วนบน</b>','ผ่อนคลาย<b>ไหล่ แขน และมือ</b>','ผ่อนคลาย<b>คอ กราม และใบหน้า</b>','ร่างกาย<b>หนักเหมือนกำลังหลับ</b> แต่ใจยังรู้ตัว','ถ้ามีความคิดแว่บเข้ามา ให้<b>สังเกต</b>แล้วปล่อยผ่าน','อยู่กับความนิ่งนี้ <b>ร่างกายหลับ จิตตื่น</b>']},
+ boxb:{n:'Box Breathing',s:300,b:BOX,g:['นั่งหลังตรง วางมือบนเข่า','หายใจตามวงกลม <b>เข้า 4 กลั้น 4 ออก 4 กลั้น 4</b>','ถ้าใจลอย ให้กลับมานับใหม่']},
+ resb:{n:'Resonant Tuning',s:300,b:RES,g:['หายใจออกพร้อม<b>ฮัม "โอม"</b> ให้ยาวกว่าหายใจเข้า','ให้เสียงสั่นที่อกและศีรษะ']},
+ s478:{n:'หายใจ 4-7-8',s:240,b:F478,g:['แตะลิ้นไว้หลังฟันบน','<b>เข้า 4 กลั้น 7 ออก 8</b> หายใจออกทางปากเบาๆ','ปล่อยให้ร่างกายจมลงที่นอน']},
+ free:{n:'นั่งเงียบ',s:600,b:null,g:['อยู่กับลมหายใจตามธรรมชาติ','นับลมหายใจ <b>1 ถึง 10</b> แล้วเริ่มใหม่','ใจลอยไม่เป็นไร แค่<b>กลับมา</b>']}
+};
+const PROGS=[
+ {id:'gw',n:'Gateway เต็มรูปแบบ',d:'4 ขั้น ราว 16 นาที',s:['box','res','aff','f10']},
+ {id:'box',n:'Box Breathing',d:'5 นาที ตั้งสติเร็ว',s:['boxb']},
+ {id:'res',n:'Resonant Tuning',d:'5 นาที ลดเครียด',s:['resb']},
+ {id:'478',n:'4-7-8 ก่อนนอน',d:'4 นาที',s:['s478']},
+ {id:'f10',n:'Focus 10',d:'10 นาที body scan',s:['f10']},
+ {id:'free',n:'นั่งเงียบ',d:'10 นาที',s:['free']}
+];
+let st={prog:'gw',len:'1',beat:'6',vol:35,bell:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem('gw-set')||'{}'))}catch(e){}
+let plan=[],total=0,elapsed=0,last=0,running=false,raf=0,curStep=-1,curPh=-1,done=false;
+
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function save(){try{localStorage.setItem('gw-set',JSON.stringify(st))}catch(e){}}
+
+function build(){
+ const p=PROGS.find(x=>x.id===st.prog)||PROGS[0];
+ plan=p.s.map(k=>({...STEPS[k],s:Math.round(STEPS[k].s*+st.len)}));
+ total=plan.reduce((a,b)=>a+b.s,0);
+ $('progs').innerHTML=PROGS.map(x=>`<button data-p="${x.id}" aria-pressed="${x.id===st.prog}">${x.n}<small>${x.d}</small></button>`).join('');
+ $('bars').innerHTML=plan.map(x=>`<div style="flex:${x.s}"><i></i></div>`).join('');
+ $('barlbl').innerHTML=plan.map(x=>`<span style="flex:${x.s}">${x.n}</span>`).join('');
+ reset();
+}
+function reset(){
+ running=false;elapsed=0;curStep=-1;curPh=-1;done=false;cancelAnimationFrame(raf);
+ $('go').textContent='เริ่ม';stopBeat();render();
+ $('phase').textContent='พร้อม';$('count').textContent=fmt(total);$('stepName').textContent=plan[0].n;
+ $('guide').innerHTML=plan[0].g[0];
+}
+function where(t){
+ let a=0;for(let i=0;i<plan.length;i++){if(t<a+plan[i].s)return{i,t:t-a};a+=plan[i].s}
+ return{i:plan.length-1,t:plan[plan.length-1].s};
+}
+function render(){
+ const w=where(elapsed),s=plan[w.i];
+ [...$('bars').children].forEach((d,i)=>{d.firstChild.style.width=(i<w.i?100:i>w.i?0:w.t/s.s*100)+'%'});
+ $('ring').style.strokeDashoffset=1168.7*(1-elapsed/total);
+ $('clock').textContent=fmt(elapsed)+' / '+fmt(total);
+ if(!running&&elapsed===0)return;
+ if(w.i!==curStep){if(curStep>=0)chime();curStep=w.i;$('stepName').textContent=s.n}
+ const gi=Math.min(s.g.length-1,Math.floor(w.t/s.s*s.g.length));
+ $('guide').innerHTML=`<div class="lbl">ขั้นที่ ${w.i+1} จาก ${plan.length}: ${s.n}</div>`+s.g[gi];
+ let scale=.82,label='หายใจตามธรรมชาติ',left=s.s-w.t;
+ if(s.b){
+  const sum=s.b.p.reduce((a,b)=>a+b,0);let x=w.t%sum,k=0;
+  while(x>=s.b.p[k]){x-=s.b.p[k];k++}
+  const f=x/s.b.p[k],n=s.b.p.length;
+  label=s.b.l[k];left=s.b.p[k]-x;
+  const lo=.62,hi=1,e=.5-Math.cos(Math.PI*f)/2;
+  scale=k===0?lo+(hi-lo)*e:(n===2||k===2)?hi-(hi-lo)*e:(k===1?hi:lo);
+  if(n===3&&k===1)scale=hi;
+  if(k!==curPh){curPh=k}
+ }else{scale=.82+.05*Math.sin(w.t/2)}
+ $('orb').style.transform=`scale(${scale})`;
+ $('phase').textContent=done?'จบแล้ว':label;
+ $('count').textContent=done?fmt(total):Math.ceil(left);
+}
+function loop(now){
+ if(!running)return;
+ elapsed+=(now-last)/1000;last=now;
+ if(elapsed>=total){elapsed=total;finish();return}
+ render();raf=requestAnimationFrame(loop);
+}
+function finish(){
+ running=false;done=true;render();chime();stopBeat();
+ $('go').textContent='เริ่ม';$('guide').innerHTML='<b>ฝึกจบแล้ว</b> ค่อยๆ ขยับนิ้วมือนิ้วเท้า แล้วลืมตาช้าๆ';
+ log(total/60,true);
+}
+
+let ac=null,beatNodes=null,master=null;
+function audio(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.connect(ac.destination)}
+ ac.resume&&ac.resume().catch(()=>{});
+ master.gain.value=st.vol/100;return ac;
+}
+function startBeat(){
+ stopBeat();const b=+st.beat;if(!b||!audio())return;
+ const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.25,ac.currentTime+3);g.connect(master);
+ const mk=(f,pan)=>{const o=ac.createOscillator();o.frequency.value=f;let n=o;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;o.connect(p);n=p}n.connect(g);o.start();return o};
+ const c=200;beatNodes={g,o:[mk(c-b/2,-1),mk(c+b/2,1)]};
+}
+function stopBeat(){
+ if(!beatNodes)return;const{g,o}=beatNodes;beatNodes=null;
+ try{g.gain.cancelScheduledValues(ac.currentTime);g.gain.setValueAtTime(g.gain.value,ac.currentTime);g.gain.linearRampToValueAtTime(0,ac.currentTime+1);o.forEach(x=>x.stop(ac.currentTime+1.1))}catch(e){}
+}
+function chime(){
+ if(!st.bell||!audio())return;const t=ac.currentTime;
+ [[528,.5],[792,.25],[1056,.12]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+3.6)});
+}
+
+function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getLog(){try{return JSON.parse(localStorage.getItem('gw-log')||'{}')}catch(e){return{}}}
+function log(min,full){
+ const L=getLog();L.days=L.days||{};const k=today();L.days[k]=(L.days[k]||0)+min;if(full)L.count=(L.count||0)+1;
+ try{localStorage.setItem('gw-log',JSON.stringify(L))}catch(e){}stats();
+}
+function stats(){
+ const L=getLog(),D=L.days||{};
+ let streak=0,d=new Date();if(!D[today(d)])d.setDate(d.getDate()-1);
+ while(D[today(d)]){streak++;d.setDate(d.getDate()-1)}
+ $('sDays').textContent=streak;$('sCount').textContent=L.count||0;
+ $('sMin').textContent=Math.round(Object.values(D).reduce((a,b)=>a+b,0));$('sKim').textContent=L.kim||0;
+ const wk=[],names=['อา','จ','อ','พ','พฤ','ศ','ส'];
+ for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);wk.push({n:names[x.getDay()],m:D[today(x)]||0})}
+ const mx=Math.max(10,...wk.map(x=>x.m));
+ $('week').innerHTML=wk.map(x=>`<div><span>${Math.round(x.m)}</span><i style="height:${x.m/mx*80}%"></i>${x.n}</div>`).join('');
+}
+
+$('progs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;partial();st.prog=b.dataset.p;save();build()});
+$('len').addEventListener('change',e=>{partial();st.len=e.target.value;save();build()});
+$('beat').addEventListener('change',e=>{st.beat=e.target.value;save();if(running)startBeat()});
+$('vol').addEventListener('input',e=>{st.vol=+e.target.value;save();if(master)master.gain.value=st.vol/100});
+$('bell').addEventListener('change',e=>{st.bell=e.target.checked;save()});
+$('go').addEventListener('click',()=>{
+ if(done)reset();
+ if(running){running=false;cancelAnimationFrame(raf);stopBeat();$('go').textContent='ทำต่อ';$('phase').textContent='พักไว้';return}
+ audio();running=true;last=performance.now();$('go').textContent='พัก';if(elapsed===0)chime();startBeat();raf=requestAnimationFrame(loop);
+});
+$('reset').addEventListener('click',()=>{partial();reset()});
+$('skip').addEventListener('click',()=>{
+ const w=where(elapsed);let a=0;for(let i=0;i<=w.i;i++)a+=plan[i].s;
+ if(w.i>=plan.length-1){elapsed=total;finish();return}
+ elapsed=a;if(!running)render();
+});
+function partial(){if(!done&&elapsed>30)log(elapsed/60,false)}
+addEventListener('visibilitychange',()=>{if(document.hidden)return;last=performance.now()});
+
+/* KIM */
+const POOL=['กุญแจ','นาฬิกา','ปากกา','แว่นตา','ร่ม','เหรียญ','ถ้วยชา','ช้อน','หนังสือ','โทรศัพท์','กรรไกร','ยางลบ','เทียน','ไฟฉาย','หมวก','ถุงมือ','กระเป๋า','สมุด','แก้วน้ำ','ไม้บรรทัด','เข็มทิศ','แผนที่','กล้อง','ซองจดหมาย','คลิปหนีบ','ลูกบอล','ดินสอ','จาน','ผ้าเช็ดหน้า','รองเท้า','หวี','กระจก','แสตมป์','ลูกเต๋า','ไพ่','เชือก','หลอดกาว','ตะเกียบ','พัด','กระดิ่ง'];
+let kim={shown:[],opts:[],pick:new Set(),timer:0};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+$('kimGo').addEventListener('click',()=>{
+ clearInterval(kim.timer);const n=+$('kimN').value;let t=+$('kimT').value;
+ const all=shuf(POOL);kim.shown=all.slice(0,n);kim.opts=shuf(all.slice(0,n*2));kim.pick=new Set();
+ $('kimDone').hidden=true;
+ $('kim').innerHTML=kim.shown.map(x=>`<div>${x}</div>`).join('');
+ const tick=()=>{$('kimMsg').textContent=`จำให้ได้ เหลือ ${t} วินาที`;if(t--<=0){clearInterval(kim.timer);recall()}};
+ tick();kim.timer=setInterval(tick,1000);
+});
+function recall(){
+ $('kimMsg').textContent=`เลือกสิ่งของที่เห็นเมื่อกี้ (มี ${kim.shown.length} ชิ้น)`;$('kimDone').hidden=false;
+ $('kim').innerHTML=kim.opts.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${x}</button>`).join('');
+}
+$('kim').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-i]');if(!b||$('kimDone').hidden)return;
+ const x=kim.opts[b.dataset.i];kim.pick.has(x)?kim.pick.delete(x):kim.pick.add(x);b.setAttribute('aria-pressed',kim.pick.has(x));
+});
+$('kimDone').addEventListener('click',()=>{
+ const sh=new Set(kim.shown);let ok=0,bad=0;
+ [...$('kim').children].forEach(b=>{const x=kim.opts[b.dataset.i],p=kim.pick.has(x);b.disabled=true;
+  if(p&&sh.has(x)){ok++;b.className='ok'}else if(p){bad++;b.className='bad'}else if(sh.has(x))b.className='miss'});
+ const sc=Math.max(0,Math.round((ok-bad)/kim.shown.length*100));
+ $('kimMsg').textContent=`ถูก ${ok} จาก ${kim.shown.length} เลือกผิด ${bad} ได้ ${sc}% (กรอบเส้นประคือชิ้นที่พลาด)`;
+ $('kimDone').hidden=true;
+ const L=getLog();if(sc>(L.kim||0)){L.kim=sc;try{localStorage.setItem('gw-log',JSON.stringify(L))}catch(e){}}stats();
+});
+
+$('len').value=st.len;$('beat').value=st.beat;$('vol').value=st.vol;$('bell').checked=st.bell;
+build();stats();
+}
+</script>
+</body>
+</html>
